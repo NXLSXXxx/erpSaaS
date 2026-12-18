@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', $warehouse ? 'Editar almacén' : 'Nuevo almacén')
+@section('content')
+<div class="toolbar"><h1>{{ $warehouse ? 'Editar almacén' : 'Nuevo almacén' }}</h1><a href="{{ route('warehouses.index') }}">Volver</a></div>
+<form class="panel form-grid" method="post" action="{{ $warehouse ? route('warehouses.update',$warehouse) : route('warehouses.store') }}">@csrf @if($warehouse) @method('PUT') @endif @if($errors->any())<div class="error full">{{ $errors->first() }}</div>@endif<div><label>Nombre</label><input name="name" value="{{ old('name',$warehouse?->name) }}" required></div><div><label>Código</label><input name="code" value="{{ old('code',$warehouse?->code) }}" required></div><div><label>Sucursal</label><select name="branch_id"><option value="">Sin sucursal</option>@foreach($branches as $branch)<option value="{{ $branch->id }}" @selected(old('branch_id',$warehouse?->branch_id)==$branch->id)>{{ $branch->name }}</option>@endforeach</select></div><div><label>Dirección</label><input name="address" value="{{ old('address',$warehouse?->address) }}"></div><div class="full"><label><input type="checkbox" name="is_default" value="1" @checked(old('is_default',$warehouse?->is_default))> Almacén principal</label></div><div class="full"><button class="button">Guardar almacén</button></div></form>
+@endsection
